@@ -1,6 +1,5 @@
 """Kinematika robot differential drive."""
 
-import os
 import math
 
 
