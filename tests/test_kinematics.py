@@ -35,3 +35,31 @@ def test_inverse_kebalikan_forward():
     vl, vr = inverse(0.4, 0.8, L)
     v, w = forward(vl, vr, L)
     assert (v, w) == (pytest.approx(0.4), pytest.approx(0.8))
+
+
+def test_odometry_from_ticks_lurus():
+    from diffdrive.kinematics import odometry_from_ticks
+
+    ds, dtheta = odometry_from_ticks(
+        ticks_left=100,
+        ticks_right=100,
+        ticks_per_rev=100,
+        wheel_radius=0.05,
+        wheel_base=0.30,
+    )
+    assert ds == pytest.approx(2.0 * math.pi * 0.05)
+    assert dtheta == pytest.approx(0.0)
+
+
+def test_odometry_from_ticks_putar():
+    from diffdrive.kinematics import odometry_from_ticks
+
+    ds, dtheta = odometry_from_ticks(
+        ticks_left=-50,
+        ticks_right=50,
+        ticks_per_rev=100,
+        wheel_radius=0.05,
+        wheel_base=0.30,
+    )
+    assert ds == pytest.approx(0.0)
+    assert dtheta > 0.0
